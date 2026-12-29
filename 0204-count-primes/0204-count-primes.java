@@ -1,27 +1,20 @@
 class Solution {
     public int countPrimes(int n) {
-        if(n<=1)
+        if(n <= 2)
             return 0;
-        
-        boolean[] isPrime = new boolean[n];
-        Arrays.fill(isPrime,true);
 
-        isPrime[0] = false;
-        isPrime[1] = false;
+        int count = n-2;
+        int[] check = new int[n];
 
-        for(int i=2; i*i<n; i++){
-            if(isPrime[i]==true){
-
+        for(int i=2; i*i < n; i++){
+            if(check[i] == 0){
                 for(int j=i*i; j<n; j+=i){
-                    isPrime[j] = false;
+                    if(check[j] == 0){
+                        check[j] = 1;
+                        count--;
+                    }
                 }
             }
-        }
-
-        int count = 0;
-        for(int i=0; i<n; i++){
-            if(isPrime[i] == true)
-                count++;
         }
 
         return count;
